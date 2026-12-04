@@ -1,0 +1,205 @@
+# Prompt Engineering: A Practical Beginner's Guide
+
+## 1. Introduction
+
+Prompt engineering is the practice of designing and refining instructions given to artificial intelligence models to achieve useful and relevant outputs.
+
+When working with Large Language Models (LLMs), the quality of the instructions can significantly influence the usefulness of the response.
+
+A prompt can be a simple question, a detailed set of instructions, or a structured request containing context, examples, and output requirements.
+
+For developers building AI-powered applications, understanding prompt engineering is an important foundation.
+
+## 2. What Is a Prompt?
+
+A prompt is the input provided to an AI model to guide its response.
+
+Consider the following example:
+
+**Prompt:**
+
+"Explain photosynthesis."
+
+The model has a general idea of what is required, but it does not know the intended audience, required level of detail, or preferred format.
+
+A more specific prompt could be:
+
+"Explain photosynthesis to a 12-year-old student using simple language. Include a definition, three important points, and one practical example."
+
+The second prompt provides additional context and clearer expectations.
+
+## 3. Components of a Good Prompt
+
+A useful prompt often contains several components.
+
+### 3.1 Role or Perspective
+
+Describe the perspective the model should adopt.
+
+Example:
+
+"You are assisting a secondary school science teacher."
+
+A role description can help establish the intended style and context, although it does not guarantee expertise or correctness.
+
+### 3.2 Context
+
+Provide the background information necessary to complete the task.
+
+Example:
+
+"The following material is from a secondary school biology textbook."
+
+### 3.3 Task
+
+Clearly describe what the model should do.
+
+Example:
+
+"Generate five multiple-choice questions from the supplied material."
+
+### 3.4 Constraints
+
+Specify important requirements and limitations.
+
+Example:
+
+"Use only the supplied material. Do not introduce facts that are not supported by the source."
+
+### 3.5 Output Format
+
+Explain how the response should be structured.
+
+Example:
+
+"Return each question with four answer options, one correct answer, and a short explanation."
+
+## 4. A Practical Prompt Structure
+
+A useful starting template is:
+
+```text
+ROLE:
+Describe the intended perspective.
+
+CONTEXT:
+Provide relevant background information.
+
+TASK:
+Explain exactly what the model should do.
+
+CONSTRAINTS:
+Specify rules and limitations.
+
+OUTPUT FORMAT:
+Describe the expected response structure.
+```
+
+This is a practical organizational technique, not a mandatory format. Different applications may require different prompt structures.
+
+## 5. Educational Prompt Engineering Examples
+
+### Example 1: Generating Multiple-Choice Questions
+
+**Objective:** Generate examination practice questions from educational content.
+
+**Prompt:**
+
+```text
+ROLE:
+You are assisting a secondary school biology teacher.
+
+CONTEXT:
+Use only the educational material supplied below.
+
+TASK:
+Generate five multiple-choice questions about photosynthesis.
+
+REQUIREMENTS:
+- Each question must have four options.
+- Exactly one option must be correct.
+- Avoid ambiguous questions.
+- Questions should match the supplied material.
+- Include a short explanation for each answer.
+
+OUTPUT:
+Return the questions in a structured format containing:
+question, options, correct_answer, and explanation.
+
+MATERIAL:
+[Insert educational material here]
+```
+
+**Why this prompt is useful:**
+
+It establishes the subject, target audience, source material, question requirements, and expected output.
+
+The generated questions must still be reviewed against the original material.
+
+### Example 2: Summarizing Educational Material
+
+**Objective:** Help students understand lengthy educational content.
+
+**Prompt:**
+
+```text
+ROLE:
+You are an educational assistant.
+
+TASK:
+Summarize the supplied lesson.
+
+REQUIREMENTS:
+- Use simple language.
+- Preserve important facts.
+- Identify key concepts.
+- Explain difficult terminology.
+- Do not introduce unsupported information.
+
+OUTPUT:
+1. Lesson summary
+2. Key concepts
+3. Important definitions
+4. Five revision points
+
+LESSON:
+[Insert lesson here]
+```
+
+### Example 3: Explaining Difficult Concepts
+
+**Objective:** Make difficult topics easier to understand.
+
+**Prompt:**
+
+```text
+Explain the concept of the human circulatory system
+to a beginner.
+
+Include:
+1. A simple definition.
+2. The major components.
+3. How the system works.
+4. A practical everyday example.
+5. Three questions to test understanding.
+
+Use accessible language and avoid unnecessary
+technical terminology.
+```
+
+## 6. Structured Outputs
+
+When building applications, developers often need responses in a predictable format.
+
+For example, an application generating examination questions may require JSON.
+
+A simplified example:
+
+```json
+{
+  "question": "Which process allows green plants to produce food?",
+  "options": {
+    "A": "Respiration",
+    "B": "Photosynthesis",
+    "C": "Transpiration",
+   
